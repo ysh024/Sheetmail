@@ -1,6 +1,8 @@
 # SheetMail - Bulk Email Sender using Google Sheets
 
-SheetMail is a web application that lets you connect a Google Sheet containing emails, compose a personalized template with dynamic variable tags (e.g. `{{Name}}`, `{{Email}}`), and send bulk personalized emails safely through Gmail API.
+SheetMail is a web application that lets you connect a Google Sheet containing emails, compose a personalized template with dynamic variable tags (e.g. `{{Name}}`, `{{Email}}`), automate multi-step email workflows, and send bulk personalized emails safely through the Gmail API.
+
+**Repository:** https://github.com/ysh024/Sheetmail
 
 ---
 
@@ -32,6 +34,30 @@ SheetMail is a web application that lets you connect a Google Sheet containing e
    - Rate limit protection with 1-second delay between emails
    - Real-time progress bar, delivery statistics, recipient log, and CSV export
    - Campaign history viewer backed by Supabase
+4. **Visual Workflow Builder**:
+   - Drag-and-drop node canvas (`WorkflowCanvas.tsx`) with custom connectors, context menu, API config drawer, and step-by-step runner (`WorkflowRunnerModal.tsx`)
+
+---
+
+## 📁 Project Structure
+
+```text
+sheetmail/
+├── schema.sql                    # Supabase tables: google_tokens, campaigns, email_logs
+├── .env.example                  # Required environment variables template
+└── src/
+    ├── middleware.ts             # Route/auth middleware
+    ├── app/api/
+    │   ├── auth/                 # Google OAuth flow (google, callback, status, logout)
+    │   ├── campaigns/            # Campaign CRUD & history
+    │   ├── send-bulk/            # Rate-limited Gmail bulk dispatch
+    │   ├── sheets/               # Drive spreadsheet listing & row data
+    │   └── workflow/             # Workflow execute & test-step endpoints
+    ├── components/
+    │   ├── workflow/             # Visual node-based workflow builder components
+    │   └── *.tsx                 # Composer, ColumnMapper, Campaigns, Settings, Navbar, Sidebar
+    └── lib/                      # googleAuth, emailSender, supabase, templateUtils, types
+```
 
 ---
 
@@ -72,8 +98,9 @@ Run the SQL queries in `schema.sql` inside your Supabase **SQL Editor**:
 - `campaigns`
 - `email_logs`
 
-### 4. Run Development Server
+### 4. Install Dependencies & Run Development Server
 ```bash
+npm install
 npm run dev
 ```
 Open [http://localhost:3000](http://localhost:3000) in your browser.
