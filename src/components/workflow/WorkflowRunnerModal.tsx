@@ -43,16 +43,16 @@ export const WorkflowRunnerModal: React.FC<WorkflowRunnerModalProps> = ({
   logs,
   summary,
 }) => {
-  if (!isOpen) return null;
-
   const logsEndRef = useRef<HTMLDivElement>(null);
   const [activeFilter, setActiveFilter] = useState<'all' | 'completed' | 'filtered' | 'failed'>('all');
 
   useEffect(() => {
-    if (isRunning) {
+    if (isOpen && isRunning) {
       logsEndRef.current?.scrollIntoView({ behavior: 'smooth' });
     }
-  }, [logs.length, isRunning]);
+  }, [logs.length, isOpen, isRunning]);
+
+  if (!isOpen) return null;
 
   const percent = progress.total > 0
     ? Math.round(((progress.completed + progress.filtered + progress.failed) / progress.total) * 100)

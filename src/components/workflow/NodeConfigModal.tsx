@@ -29,6 +29,14 @@ interface NodeConfigModalProps {
   onOpenSheetSelector?: () => void;
 }
 
+interface TestStepResult {
+  success?: boolean;
+  statusCode?: number;
+  durationMs?: number;
+  error?: string;
+  [key: string]: unknown;
+}
+
 export const NodeConfigModal: React.FC<NodeConfigModalProps> = ({
   node,
   sheetData,
@@ -36,12 +44,12 @@ export const NodeConfigModal: React.FC<NodeConfigModalProps> = ({
   onClose,
   onOpenSheetSelector,
 }) => {
-  if (!node) return null;
-
-  const [title, setTitle] = useState(node.title);
-  const [config, setConfig] = useState<WorkflowNodeConfig>({ ...node.config });
+  const [title, setTitle] = useState(node?.title || '');
+  const [config, setConfig] = useState<WorkflowNodeConfig>(() => ({ ...(node?.config || {}) }));
   const [testLoading, setTestLoading] = useState(false);
-  const [testResult, setTestResult] = useState<any>(null);
+  const [testResult, setTestResult] = useState<TestStepResult | null>(null);
+
+  if (!node) return null;
 
   const headers = sheetData?.headers || ['Email', 'Name', 'Company', 'Status', 'Phone'];
   const sampleRow = sheetData?.sampleRows?.[0] || {

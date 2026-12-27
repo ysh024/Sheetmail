@@ -13,7 +13,8 @@ export const REQUIRED_SCOPES = [
 export function getOAuth2Client(customRedirectUri?: string) {
   const clientId = process.env.GOOGLE_CLIENT_ID || '';
   const clientSecret = process.env.GOOGLE_CLIENT_SECRET || '';
-  const appUrl = (process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000').replace(/\/$/, '');
+  const vercelUrl = process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : '';
+  const appUrl = (process.env.NEXT_PUBLIC_APP_URL || vercelUrl || 'http://localhost:3000').replace(/\/$/, '');
   const redirectUri = customRedirectUri || `${appUrl}/api/auth/callback`;
 
   return new google.auth.OAuth2(clientId, clientSecret, redirectUri);
@@ -114,7 +115,8 @@ export async function getAuthenticatedClient(params: {
 }) {
   const oauth2Client = getOAuth2Client();
 
-  let { accessToken, refreshToken, expiryDate, userId } = params;
+  const { userId } = params;
+  let { accessToken, refreshToken, expiryDate } = params;
 
   // If tokens are missing and we have a userId, fetch from Supabase
   if ((!accessToken || !refreshToken) && userId) {

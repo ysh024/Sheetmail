@@ -113,7 +113,7 @@ export interface StepExecutionResult {
   status: 'passed' | 'failed' | 'skipped' | 'filtered';
   message?: string;
   responseStatus?: number;
-  responseBody?: any;
+  responseBody?: unknown;
   durationMs?: number;
 }
 
